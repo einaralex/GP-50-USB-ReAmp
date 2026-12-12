@@ -17,11 +17,9 @@ by itself send USB playback through the effects.
   but its MIDI transport uses macOS's built-in CoreMIDI API. **Windows and Linux
   are not supported by this script.**
 
-One connected GP-50 was tested successfully: MIDI setting readback changed
-from off to on, and a subsequent USB effects/return test worked. 
+Tested successfully on **GP-50 V1.1.0 firmware**: MIDI setting readback
+changed from off to on, and a subsequent USB effects/return test worked.
 Audio MIDI Setup exposed input/output at **44.1 kHz, 16-bit**.
-
-**Tested on GP-50 V1.1.0 firmware**
 
 **Stereo note:** This route does not preserve the input's left/right separation,
 though some effects may produce stereo output.
@@ -62,13 +60,13 @@ The final read should show:
 `enable` changes only the hidden reamp setting. Set **REC Mode L and R to Wet**
 on the pedal if either recording value is `00`. Keep REC Level and USB Monitor
 Level at usable levels, rather than muted. A displayed **0 dB** means unity
-gain, not mute. 
+gain, not mute.
 
 “CoreMIDI accepted send” only means macOS accepted the outgoing message.
 The subsequent `read` verifies the pedal's setting; the audio test verifies
 that the intended processing actually happens.
 
-## First audio test in Ableton Live
+## Ableton Live setup
 
 1. Select GP-50 as Live's audio input and output. Enable input/output 1/2
    and use 44.1 kHz. Check that Live has microphone permission in macOS.
