@@ -20,7 +20,8 @@ by itself send USB playback through the effects.
 One connected GP-50 was tested successfully: MIDI setting readback changed
 from off to on, and a subsequent USB effects/return test worked. 
 Audio MIDI Setup exposed stereo input/output at **44.1 kHz, 16-bit**.
-Tested on GP-50 V1.1.0 firmware
+
+**Tested on GP-50 V1.1.0 firmware**
 
 ## Enable
 
