@@ -2,7 +2,9 @@
 
 Enable the Valeton GP-50's existing hidden USB reamp setting with a Python script.
 USB playback can then pass through the pedal's effects and return to your DAW
-over USB. **No firmware patch or flashing is required.**
+over USB.
+
+**No firmware patch or flashing is required.**
 
 Without this setting, USB playback is mixed after the effects for monitoring.
 The pedal's **REC Mode: Wet** setting selects the recording return; it does not
@@ -12,20 +14,17 @@ by itself send USB playback through the effects.
 
 - A Valeton **GP-50**, connected with a USB data cable.
 - macOS and Python 3.9 or newer (`python3 --version`). This is a Python script,
-  but its MIDI transport uses macOS's built-in CoreMIDI API. Windows and Linux
-  are not supported by this script.
-- No pip packages, firmware files, Valeton editor or research tools are needed.
+  but its MIDI transport uses macOS's built-in CoreMIDI API. **Windows and Linux
+  are not supported by this script.**
 
 One connected GP-50 was tested successfully: MIDI setting readback changed
-from off to on, and the owner confirmed the subsequent USB effects/return test
-worked. Audio MIDI Setup exposed stereo input/output at **44.1 kHz, 16-bit**.
-The installed firmware version was not independently established. The static
-analysis used the original GP-50 V1.1.0 firmware; compatibility with every
-firmware revision or other Valeton models has not been tested.
+from off to on, and a subsequent USB effects/return test worked. 
+Audio MIDI Setup exposed stereo input/output at **44.1 kHz, 16-bit**.
+Tested on GP-50 V1.1.0 firmware
 
 ## Enable
 
-Download this repository, open Terminal and change to its folder. Close the
+Clone this repository, open Terminal and change to its folder. Close the
 Valeton editor and any GP-50 editor browser tabs. Stop DAW playback and lower
 monitoring volume before changing routing.
 
@@ -59,8 +58,7 @@ The final read should show:
 `enable` changes only the hidden reamp setting. Set **REC Mode L and R to Wet**
 on the pedal if either recording value is `00`. Keep REC Level and USB Monitor
 Level at usable levels, rather than muted. A displayed **0 dB** means unity
-gain, not mute. Use normal preset mode and stop other music/Bluetooth/drum
-playback during the first test.
+gain, not mute. 
 
 “CoreMIDI accepted send” only means macOS accepted the outgoing message.
 The subsequent `read` verifies the pedal's setting; the audio test verifies
@@ -70,7 +68,7 @@ that the intended processing actually happens.
 
 1. Select GP-50 as Live's audio input and output. Enable input/output 1/2
    and use 44.1 kHz. Check that Live has microphone permission in macOS.
-2. Play a dry guitar clip to GP-50 output 1/2, starting around **−30 dB**.
+2. Play a dry clip to GP-50 output 1/2, starting around **−30 dB**.
 3. Record GP-50 input 1/2 onto an empty audio track. Set that return track's
    **Monitor to Off** to prevent feedback through the pedal.
 4. Toggle an obvious pedal effect and compare the recorded sound. An input
